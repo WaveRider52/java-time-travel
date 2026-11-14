@@ -1,0 +1,7 @@
+<project name="hello-servlet" default="compile">
+<target name="compile" depends="clean"><mkdir dir="build/classes"></mkdir>
+<javac srcdir="src" destdir="build/classes" release="8" includeantruntime="false">
+<classpath><pathelement location="lib/servlet-api-2.3.jar"></pathelement></classpath>
+</javac></target>
+<target name="clean"><delete dir="build"></delete></target>
+</project>

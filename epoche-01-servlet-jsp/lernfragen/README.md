@@ -29,6 +29,8 @@ Für jede Lerneinheit lege ich eine eigene Markdown-Datei an. Darin halte ich fe
 
 ## Dokumentationsstand
 
-In Einheit 1 sind die fünf Verständnisfragen zu SRV.9.5 und SRV.9.5.1 beantwortet. Die praktische Umsetzung mit Servlet, `web.xml` und Ant ist noch offen.
+Einheit 1, Teil 1 und 2, ist seit dem 26.11.2026 fachlich abgeschlossen. Die fünf Verständnisfragen sind beantwortet; das eigene Servlet wurde kompiliert, als WAR paketiert, in Tomcat bereitgestellt und mit einer HTTP-GET-Anfrage innerhalb des Containers geprüft. Einheit 2 bleibt geplant; die unabhängige DTD-Validierung und die vertiefte Prüfung des Deployment-Deskriptors gehören dorthin.
+
+Technische Dokumentation: [Deutsch](../einheit-01-teil-1/README.de.md) | [English](../einheit-01-teil-1/README.md).
 
 Bei der Dokumentation unterscheide ich zwischen Informationen aus den Quellen, meinem eigenen Verständnis und Ergebnissen aus der praktischen Umsetzung. Praktische Ergebnisse dokumentiere ich, sobald ich die entsprechenden Aufgaben durchgeführt habe. Die Beispiele orientieren sich an der Java-Webentwicklung der Jahre 2001 bis 2005 und sind heutige Nachbauten.

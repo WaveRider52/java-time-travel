@@ -27,6 +27,8 @@ I create a separate Markdown file for each learning unit. In these files, I reco
 
 ## Documentation Status
 
-I have answered the five comprehension questions on SRV.9.5 and SRV.9.5.1 in Unit 1. The practical work involving a servlet, `web.xml`, and Ant is still pending.
+Unit 1, Parts 1 and 2, was completed on November 26, 2026. I answered the five comprehension questions, compiled my servlet, packaged it as a WAR, deployed it to Tomcat, and tested it with an HTTP GET request inside the container. Unit 2 remains planned; independent DTD validation and detailed examination of the deployment descriptor belong to that unit.
 
-In my documentation, I distinguish between information taken from sources, my own understanding, and results from practical implementation. I document practical results only after completing the corresponding tasks. The examples follow Java web development as it was practised from 2001 to 2005 and are present-day recreations.
+Technical documentation: [English](../../einheit-01-teil-1/README.md) | [Deutsch](../../einheit-01-teil-1/README.de.md).
+
+In my documentation, I distinguish between information taken from sources, my own understanding, and results from practical implementation. I document practical results only after completing the corresponding tasks. The examples follow Java web development as it was practiced from 2001 to 2005 and are present-day recreations.

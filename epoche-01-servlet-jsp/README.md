@@ -5,7 +5,7 @@ A `web.xml` without annotations, a WAR archive, a build with Ant. The source cod
 ## Status
 
 - Environment: ready and tested (Tomcat 9 in Docker, built with Ant and JDK 17 at Java 8 level).
-- Units: will be added step by step.
+- Unit 1, Parts 1 and 2: completed on November 26, 2026; further units remain planned.
 
 ## Planned units
 
@@ -24,7 +24,9 @@ My learning questions, answers, and progress notes are available in German and E
 - [Deutsch – Lernfragen](lernfragen/README.md)
 - [English – Learning Questions](lernfragen/en/README.md)
 
-Unit 1 covers the web application directory structure described in Servlet Specification 2.3, sections SRV.9.5 and SRV.9.5.1. The theoretical questions are answered; the practical implementation is still pending.
+Unit 1 covers the web application directory structure described in Servlet Specification 2.3, sections SRV.9.5 and SRV.9.5.1. The theoretical questions and the practical work in Parts 1 and 2 are complete. My servlet was compiled, packaged as a WAR, deployed to Tomcat 9, and tested with an HTTP GET request inside the container. Independent DTD validation and detailed descriptor structure remain topics for Unit 2.
+
+Technical documentation: [English](einheit-01-teil-1/README.md) | [Deutsch](einheit-01-teil-1/README.de.md).
 
 ## Sources and inspirations
 

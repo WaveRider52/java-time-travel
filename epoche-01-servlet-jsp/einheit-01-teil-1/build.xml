@@ -1,7 +1,13 @@
 <project name="hello-servlet" default="compile">
-<target name="compile" depends="clean"><mkdir dir="build/classes"></mkdir>
+<target name="compile"><mkdir dir="build/classes"></mkdir>
 <javac srcdir="src" destdir="build/classes" release="8" includeantruntime="false">
 <classpath><pathelement location="lib/servlet-api-2.3.jar"></pathelement></classpath>
 </javac></target>
 <target name="clean"><delete dir="build"></delete></target>
+<target name="war" depends="compile">
+    <war destfile="build/hello-servlet.war" webxml="web/WEB-INF/web.xml">
+        <classes dir="build/classes"/>
+        <fileset dir="web" excludes="WEB-INF/web.xml"/>
+    </war>
+</target>
 </project>

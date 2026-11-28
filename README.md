@@ -1,16 +1,20 @@
 # java-time-travel (Java Zeitreise)
 
-A learning path through Java eras since 2001. For each era there is a small, tested example written in the style of the time and openly labelled as a **reconstruction**. Each step comes with a blog post at [odabas.ch](https://odabas.ch) (German and English).
+A learning path through Java eras since 2001. For each era there is a small, tested example written in the style of the time and openly labeled as a **reconstruction**. Each step comes with a blog post at [odabas.ch](https://odabas.ch) (German and English).
 
 ## Status
 
 | Era | Topic | Status |
 |---|---|---|
-| 1 | Servlet 2.3, JSP 1.2, Ant (about 2001 to 2005) | in progress: environment ready, units to follow |
+| 1 | Servlet 2.3, JSP 1.2, Ant (about 2001 to 2005) | in progress: environment ready; Unit 1, Parts 1 and 2 completed |
 
 ## Getting started
 
 How to set up and run the era 1 environment on a MacBook Air with Apple silicon (Docker Desktop, optional JDK and VS Code) is described in [epoche-01-servlet-jsp/umgebung](epoche-01-servlet-jsp/umgebung/README.md).
+
+## Unit 1
+
+The directory structure, compilation, WAR packaging, Tomcat deployment, and a container-internal HTTP GET request have been completed. See the [technical guide (English)](epoche-01-servlet-jsp/einheit-01-teil-1/README.md), [technical guide (German)](epoche-01-servlet-jsp/einheit-01-teil-1/README.de.md), and [learning questions](epoche-01-servlet-jsp/lernfragen/en/README.md). Unit 2 remains planned.
 
 ## Structure
 
@@ -27,6 +31,9 @@ java-time-travel/
     │   └── en/
     │       ├── README.md       English overview
     │       └── unit-01.md      unit 1 (English)
+    ├── einheit-01-teil-1/       practical exercise (English and German)
+    │   ├── README.md
+    │   └── README.de.md
     └── umgebung/               development and runtime environment (Ant, Docker, Tomcat 9)
 ```
 

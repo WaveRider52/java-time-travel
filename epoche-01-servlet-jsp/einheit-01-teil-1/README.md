@@ -1,35 +1,20 @@
-# Unit 1, Part 1 – My First Java Servlet
+# Unit 1, Parts 1 and 2 – Java Servlet 2.3: A Historical Reconstruction
+
+[Deutsch](README.de.md) | [English](README.md)
 
 ## Purpose
 
-In this exercise, I created my first Java servlet class, an automated `build.xml` for Apache Ant, and a `web.xml` to configure the servlet's URL mapping.
-
-My goal was to understand and control the compilation process using Docker and JDK 17, without installing Java or Ant locally on my Mac. By setting `release="8"`, I generated Java 8-compatible bytecode.
-
-I also wanted to understand how to include the Servlet API 2.3 as a compile-time dependency and how Java packages, class files, and servlet URL mappings relate to each other.
-
-This exercise is my first step towards exploring historical servlet technologies using a modern build environment.
-
-The separate `../umgebung/` directory contains the reference environment. I did not modify it for this exercise.
+This exercise reconstructs the structure and build process of a historical Java web application using my own servlet, `build.xml`, and `web.xml`. My goal is to understand the structure of a Java web application and how to compile its Java classes using Apache Ant. I use a modern Docker environment without installing Java or Ant locally on my Mac. Part 2 extends the practical work to WAR packaging, deployment, and HTTP execution. The reference environment in `../umgebung/` remains separate and was not modified for this exercise.
 
 ## Tested
 
-- **Environment:** Docker 29.0.1 on macOS; JDK 17 and Apache Ant 1.10.15 inside Docker.
-- **Ant build:** I successfully ran `ant compile` inside Docker. After correcting an XML syntax error and setting `includeantruntime="false"`, the build finished with `BUILD SUCCESSFUL` without the previous warning.
-- **Java 8 class-file format:** I verified my current `zeitreise.test.HelloServlet` class using `javap -verbose`. The filtered output showed `major version: 52`.
-- **Java package:** I moved my servlet into the `zeitreise.test` package, recompiled it, and verified its fully qualified class name and output path.
-- **Git exclusions:** I checked that Git ignores generated build files and downloaded JAR files.
+- Docker 29.0.1 on macOS; Apache Ant 1.10.15 in my build. JDK 17 is documented by the reference Dockerfile, not independently measured during compilation.
+- Successful `ant compile` after correcting an XML syntax error and setting `includeantruntime="false"`; verified package name, output path, and class-file major version 52. Git exclusions for generated build files and downloaded JARs were checked.
+- Repeated compilation and class-file inspection in a separate working copy assembled from committed files and four new exercise files; both Servlet API JARs were downloaded separately, and Docker used cached build steps.
+- November 24, 2026: own WAR build, archive listing and integrity check, Tomcat deployment.
+- November 26, 2026: successful container-internal HTTP GET request. Parts 1 and 2 are complete.
 
-I successfully tested the instructions in a separate working copy assembled from the committed repository files and my four new exercise files. Both Servlet API JARs were downloaded separately. The Docker image build succeeded using cached build steps, and I successfully compiled my servlet and verified its Java 8 class-file format. I have not tested a completely new Git clone or a Docker build without cache.
-
-## Not proven
-
-- I have not independently validated my `web.xml` against the Servlet 2.3 DTD.
-- I have not yet packaged my own servlet as a WAR file.
-- I have not yet deployed my own servlet to Tomcat.
-- I have not yet tested my servlet's response to an HTTP request.
-
-WAR packaging, Tomcat deployment, and HTTP testing are planned for a later part of the exercise. Independent DTD validation remains an open verification question.
+The commands below document the earlier procedure; they have not been rerun as a complete sequence from a fresh clone. Run only when the prerequisites and container state are appropriate.
 
 ## Requirements
 
@@ -59,7 +44,7 @@ Before the next step, prepare the **separate reference-environment dependency** 
 
 ## Step 2 – Build the Docker image
 
-I used the build stage of the reference Dockerfile because this exercise focuses on compiling my own servlet.
+I used the build stage of the reference Dockerfile to compile my own servlet.
 
 From the repository root, run:
 
@@ -70,7 +55,7 @@ docker build --target build -t java-zeitreise-ant \
 
 This creates the reusable `java-zeitreise-ant` image with JDK 17 and Apache Ant. In my build, the installed Ant version was 1.10.15. The reference Dockerfile also builds its example application with `ant war` during this stage; that is **not** a WAR build of my own servlet.
 
-The Tomcat runtime stage is not needed for my current compilation exercise.
+The Tomcat runtime stage is not needed for compilation, but is required for deployment.
 
 ## Step 3 – Compile my servlet
 
@@ -127,8 +112,68 @@ public class zeitreise.test.HelloServlet extends javax.servlet.http.HttpServlet
 
 The major version `52` corresponds to the Java 8 class-file format. I successfully repeated this inspection using a read-only bind mount in my separate test copy under `/tmp`. The complete setup worked with Docker's existing build cache; a cache-free build and a completely new Git clone have not yet been tested.
 
-## Historical scope
+## Step 5 – Package and inspect my WAR
 
-My exercise uses Servlet API 2.3 as a compile-time dependency, but the compiler runs on JDK 17 with `release="8"`. This produces Java 8-compatible class files, not Java 1.3 or 1.4 class files.
+From the repository root, change to the exercise directory as shown below. Remain there for the deployment commands. The `war` target depends on `compile`; `compile` no longer depends on `clean`. This enables incremental compilation, but incremental WAR packaging has not been independently demonstrated. The WAR uses `web/WEB-INF/web.xml` and `build/classes`; the Servlet API JAR is a compile-time dependency.
 
-The reference environment includes Tomcat 9 for later deployment experiments. I have not yet deployed my own servlet there.
+```bash
+cd epoche-01-servlet-jsp/einheit-01-teil-1
+docker run --rm -v "$PWD:/app" -w /app java-zeitreise-ant:latest ant war
+unzip -l build/hello-servlet.war
+unzip -t build/hello-servlet.war
+```
+
+The build finished with `BUILD SUCCESSFUL`. The archive listing included `WEB-INF/web.xml` and `WEB-INF/classes/zeitreise/test/HelloServlet.class`. All eight entries passed `unzip -t`. This verifies archive contents and ZIP integrity, not descriptor validity.
+
+## Step 6 – Deploy to Tomcat
+
+The runtime image `zeitreise-test:latest` was already available in the tested environment. Prepare the runtime image using the [reference instructions](../umgebung/README.md); ensure that the image tag matches before using these recorded commands. The runtime image was checked with:
+
+```bash
+docker run --rm --entrypoint /usr/local/tomcat/bin/version.sh zeitreise-test:latest
+```
+
+Recorded runtime: Apache Tomcat 9.0.123, JVM 17.0.20.1+1 (Eclipse Adoptium), Linux aarch64. This is the measured runtime JVM, not an independent measurement of the build JDK.
+
+With the WAR present and the container name available, the recorded deployment was:
+
+```bash
+docker run -d \
+  --name hello-servlet-tomcat \
+  -v "$PWD/build/hello-servlet.war:/usr/local/tomcat/webapps/hello-servlet.war:ro" \
+  zeitreise-test:latest
+docker logs hello-servlet-tomcat
+```
+
+The own WAR is mounted read-only; the separate reference `hallo.war` remains in the image. The mount protects this WAR through that mount, not all files in the container. Tomcat logged completed deployments for both applications and startup of `http-nio-8080`. The applications have separate contexts, not proven complete security isolation. No host port was published. Deployment logs alone do not establish HTTP success.
+
+## Step 7 – Test the HTTP response
+
+With the container running, I executed the following command on November 26, 2026:
+
+```bash
+docker exec hello-servlet-tomcat curl -i http://localhost:8080/hello-servlet/hello
+```
+
+Recorded response excerpt:
+
+```http
+HTTP/1.1 200
+Content-Type: text/html;charset=ISO-8859-1
+Content-Length: 19
+Date: Thu, 26 Nov 2026 21:33:27 GMT
+
+<b>Hello World</b>
+```
+
+This confirms the expected response to this specific GET request. The web application context `/hello-servlet` and exact mapping `/hello` identify the servlet according to SRV.11.1 and SRV.11.2. Selection of `zeitreise.test.HelloServlet` and invocation of `doGet()` are inferred from configuration, specification, and response, not directly traced.
+
+## Historical scope and limitations
+
+Servlet API 2.3 is the compile-time dependency; JDK 17 is the documented build environment and `release="8"` produces Java 8 class files, not Java 1.3 or 1.4 class files. Tomcat 9 is a modern runtime, not a historical Tomcat 4 installation.
+
+Not independently verified: Servlet 2.3 DTD validity, descriptor element order, a completely fresh Git clone, a cache-free Docker build, incremental WAR packaging, a browser or published-host-port request, or an internal execution trace. The general question of Servlet API packaging remains open. DTD validation and detailed descriptor structure belong to Unit 2, which has not started. These limitations do not reopen the completed Unit 1.
+
+## Learning documentation
+
+[English](../lernfragen/en/unit-01.md) | [Deutsch](../lernfragen/einheit-01.md)

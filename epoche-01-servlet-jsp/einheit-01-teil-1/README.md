@@ -177,3 +177,7 @@ Not independently verified: Servlet 2.3 DTD validity, descriptor element order, 
 ## Learning documentation
 
 [English](../lernfragen/en/unit-01.md) | [Deutsch](../lernfragen/einheit-01.md)
+
+## Related article
+
+The article [Directory structure and build with Ant](https://odabas.ch/en/blog/zeitreise-verzeichnisstruktur-ant-build/) ([Deutsch](https://odabas.ch/blog/zeitreise-verzeichnisstruktur-ant-build/)), published on December 8, 2026, presents the structure and build of this exercise in five diagrams. It covers the state of Parts 1 and 2. This guide remains the technical description of the commands.

@@ -4,18 +4,22 @@ A `web.xml` without annotations, a WAR archive, a build with Ant. The source cod
 
 ## Status
 
-- Environment: ready and tested (Tomcat 9 in Docker, built with Ant and JDK 17 at Java 8 level).
+- Environment: ready and tested (Tomcat 9 in Docker, built with Ant and JDK 17 at Java 8 level). Article: [Running Servlet 2.3 today](https://odabas.ch/en/blog/zeitreise-umgebung-docker/) ([Deutsch](https://odabas.ch/blog/zeitreise-umgebung-docker/)).
 - Unit 1, Parts 1 and 2: completed on November 26, 2026; further units remain planned.
 
-## Planned units
+## Units
 
-1. Directory structure and build with Ant
-2. `web.xml` and the WAR archive
-3. Servlet life cycle, thread safety, HTTP
-4. Request, response, forms, character encoding, `RequestDispatcher`
-5. Sessions and a login demo (user name only, no password)
-6. Filters and listeners
-7. JSP 1.2 and its XML syntax
+| Unit | Topic | Status | Learning questions | Article |
+|---|---|---|---|---|
+| 1 | Directory structure and build with Ant | Parts 1 and 2 completed on November 26, 2026 | [English](lernfragen/en/unit-01.md) · [Deutsch](lernfragen/einheit-01.md) | [Directory structure and build with Ant](https://odabas.ch/en/blog/zeitreise-verzeichnisstruktur-ant-build/) ([Deutsch](https://odabas.ch/blog/zeitreise-verzeichnisstruktur-ant-build/)) |
+| 2 | `web.xml` and the WAR archive | planned | – | – |
+| 3 | Servlet life cycle, thread safety, HTTP | planned | – | – |
+| 4 | Request, response, forms, character encoding, `RequestDispatcher` | planned | – | – |
+| 5 | Sessions and a login demo (user name only, no password) | planned | – | – |
+| 6 | Filters and listeners | planned | – | – |
+| 7 | JSP 1.2 and its XML syntax | planned | – | – |
+
+Unit 2 takes up independent DTD validation and a closer look at the deployment descriptor; both are listed as open in the learning questions. The repository documents the learning progress; the articles are separate texts on the website (see [Published articles](../README.md#published-articles)).
 
 ## Learning Questions
 

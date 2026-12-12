@@ -1,6 +1,6 @@
 # java-time-travel (Java Zeitreise)
 
-A learning path through Java eras since 2001. For each era there is a small, tested example written in the style of the time and openly labeled as a **reconstruction**. Each step comes with a blog post at [odabas.ch](https://odabas.ch) (German and English).
+A learning path through Java eras since 2001. For each era there is a small, tested example written in the style of the time and openly labeled as a **reconstruction**. The series is documented in blog posts at [odabas.ch](https://odabas.ch) (German and English); see [Published articles](#published-articles).
 
 ## Status
 
@@ -15,6 +15,15 @@ How to set up and run the era 1 environment on a MacBook Air with Apple silicon 
 ## Unit 1
 
 The directory structure, compilation, WAR packaging, Tomcat deployment, and a container-internal HTTP GET request have been completed. See the [technical guide (English)](epoche-01-servlet-jsp/einheit-01-teil-1/README.md), [technical guide (German)](epoche-01-servlet-jsp/einheit-01-teil-1/README.de.md), and [learning questions](epoche-01-servlet-jsp/lernfragen/en/README.md). Unit 2 remains planned.
+
+## Published articles
+
+| Published | Article | Covers |
+|---|---|---|
+| November 3, 2026 | Running Servlet 2.3 today: the environment for Java Time Travel ([English](https://odabas.ch/en/blog/zeitreise-umgebung-docker/) · [Deutsch](https://odabas.ch/blog/zeitreise-umgebung-docker/)) | the era 1 environment, see [umgebung](epoche-01-servlet-jsp/umgebung/README.md) |
+| December 8, 2026 | Directory structure and build with Ant ([English](https://odabas.ch/en/blog/zeitreise-verzeichnisstruktur-ant-build/) · [Deutsch](https://odabas.ch/blog/zeitreise-verzeichnisstruktur-ant-build/)) | Unit 1, Parts 1 and 2, see the [technical guide](epoche-01-servlet-jsp/einheit-01-teil-1/README.md) and the [learning questions](epoche-01-servlet-jsp/lernfragen/en/README.md) |
+
+This repository documents the learning progress: code, technical guides and learning questions. The articles are separate texts on the website. They do not replace the guides, and the guides do not replace the articles.
 
 ## Structure
 

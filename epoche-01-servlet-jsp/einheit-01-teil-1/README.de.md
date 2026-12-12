@@ -153,3 +153,7 @@ Nicht unabhängig nachgewiesen: Servlet-2.3-DTD-Gültigkeit, Elementreihenfolge 
 ## Lerndokumentation
 
 [Deutsch](../lernfragen/einheit-01.md) | [English](../lernfragen/en/unit-01.md)
+
+## Zugehöriger Beitrag
+
+Der Beitrag [Verzeichnisstruktur und Build mit Ant](https://odabas.ch/blog/zeitreise-verzeichnisstruktur-ant-build/) ([English](https://odabas.ch/en/blog/zeitreise-verzeichnisstruktur-ant-build/)) vom 08.12.2026 stellt Aufbau und Build dieser Übung in fünf Diagrammen dar. Er behandelt den Stand von Teil 1 und Teil 2. Diese Anleitung bleibt die technische Beschreibung der Befehle.

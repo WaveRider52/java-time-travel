@@ -32,3 +32,5 @@ Unit 1, Parts 1 and 2, was completed on November 26, 2026. I answered the five c
 Technical documentation: [English](../../einheit-01-teil-1/README.md) | [Deutsch](../../einheit-01-teil-1/README.de.md).
 
 In my documentation, I distinguish between information taken from sources, my own understanding, and results from practical implementation. I document practical results only after completing the corresponding tasks. The examples follow Java web development as it was practiced from 2001 to 2005 and are present-day recreations.
+
+Published: Unit 1 has an article on odabas.ch, "Directory structure and build with Ant" ([English](https://odabas.ch/en/blog/zeitreise-verzeichnisstruktur-ant-build/) | [Deutsch](https://odabas.ch/blog/zeitreise-verzeichnisstruktur-ant-build/)). The article is a separate text; the learning questions on this page remain the documentation of the learning work.
